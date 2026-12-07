@@ -113,6 +113,7 @@ export default class Texture2D extends Texture {
 
     this._setTexInfo();
     this._device._restoreTexture(0);
+    this._updateBytes(1, this._genMipmap);
   }
 
   /**

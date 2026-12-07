@@ -130,6 +130,7 @@ export default class TextureCube extends Texture {
     this._setTexInfo();
 
     this._device._restoreTexture(0);
+    this._updateBytes(6, this._genMipmaps);
   }
 
   /**

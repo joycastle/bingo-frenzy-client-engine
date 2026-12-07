@@ -622,6 +622,7 @@ export default class Device {
     this._caps = {}; // capability
     this._stats = {
       texture: 0,
+      textureCount: 0,
       vb: 0,
       ib: 0,
       drawcalls: 0,

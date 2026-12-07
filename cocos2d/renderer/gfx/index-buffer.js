@@ -43,7 +43,7 @@ class IndexBuffer {
 
     let gl = this._device._gl;
     gl.deleteBuffer(this._glID);
-    this._device._stats.ib -= this.bytes;
+    this._device._stats.ib -= this._bytes;
 
     this._glID = -1;
   }
@@ -70,6 +70,7 @@ class IndexBuffer {
       }
       else {
         this._needExpandDataStore = true;
+        this._device._stats.ib += byteOffset + data.byteLength - this._bytes;
         this._bytes = byteOffset + data.byteLength;
         this._numIndices = this._bytes / this._bytesPerIndex;
       }
@@ -92,6 +93,13 @@ class IndexBuffer {
 
   get count () {
     return this._numIndices;
+  }
+
+  /**
+   * 当前缓冲占用的显存字节数
+   */
+  get bytes () {
+    return this._bytes;
   }
 
   setUsage (usage) {

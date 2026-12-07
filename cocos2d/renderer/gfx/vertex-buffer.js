@@ -37,7 +37,7 @@ class VertexBuffer {
 
     let gl = this._device._gl;
     gl.deleteBuffer(this._glID);
-    this._device._stats.vb -= this.bytes;
+    this._device._stats.vb -= this._bytes;
 
     this._glID = -1;
   }
@@ -64,6 +64,7 @@ class VertexBuffer {
       }
       else {
         this._needExpandDataStore = true;
+        this._device._stats.vb += byteOffset + data.byteLength - this._bytes;
         this._bytes = byteOffset + data.byteLength;
         this._numVertices = this._bytes / this._bytesPerVertex;
       }
@@ -89,6 +90,13 @@ class VertexBuffer {
 
   getFormat (name) {
     return this._format.element(name);
+  }
+
+  /**
+   * 当前缓冲占用的显存字节数
+   */
+  get bytes () {
+    return this._bytes;
   }
 
   setUsage (usage) {

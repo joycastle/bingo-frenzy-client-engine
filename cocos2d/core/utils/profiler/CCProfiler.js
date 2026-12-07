@@ -144,6 +144,24 @@ function afterDraw () {
 }
 
 cc.profiler = module.exports = {
+    /**
+     * 读取渲染统计，不依赖 showStats() 打开的 FPS 面板。
+     * 显存为估算值：纹理按格式、尺寸、mipmap 计算，缓冲按分配字节计算。
+     * @return {{version: number, drawCalls: number, textureBytes: number, textureCount: number, vertexBufferBytes: number, indexBufferBytes: number}}
+     */
+    getStats () {
+        let renderer = cc.renderer;
+        let stats = renderer && renderer.device && renderer.device._stats;
+        return {
+            version: 1,
+            drawCalls: renderer ? renderer.drawCalls : 0,
+            textureBytes: stats ? stats.texture : 0,
+            textureCount: stats ? stats.textureCount : 0,
+            vertexBufferBytes: stats ? stats.vb : 0,
+            indexBufferBytes: stats ? stats.ib : 0,
+        };
+    },
+
     isShowingStats () {
         return _showFPS;
     },

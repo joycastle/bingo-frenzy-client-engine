@@ -56583,6 +56583,18 @@
       }
     }
     cc.profiler = module.exports = {
+      getStats: function getStats() {
+        var renderer = cc.renderer;
+        var stats = renderer && renderer.device && renderer.device._stats;
+        return {
+          version: 1,
+          drawCalls: renderer ? renderer.drawCalls : 0,
+          textureBytes: stats ? stats.texture : 0,
+          textureCount: stats ? stats.textureCount : 0,
+          vertexBufferBytes: stats ? stats.vb : 0,
+          indexBufferBytes: stats ? stats.ib : 0
+        };
+      },
       isShowingStats: function isShowingStats() {
         return _showFPS;
       },

@@ -1,4 +1,5 @@
 import { enums } from './enums';
+import { getTextureLevelBytes } from './texture-bytes';
 
 /**
  * @type {WebGLTexture}
@@ -36,6 +37,42 @@ export default class Texture {
     this._target = -1;
     
     this._id = _textureID++;
+
+    this._bytes = 0;
+    this._counted = false;
+  }
+
+  /**
+   * 当前纹理占用的显存字节数（估算，含 mipmap 与立方体各面）
+   */
+  get bytes() {
+    return this._bytes;
+  }
+
+  /**
+   * 按当前宽高、格式和 mipmap 重算显存字节数，并同步设备统计
+   * @param {Number} faceCount
+   * @param {Boolean} hasMipmaps
+   */
+  _updateBytes(faceCount, hasMipmaps) {
+    let bytes = 0;
+    let width = this._width;
+    let height = this._height;
+    while (true) {
+      bytes += getTextureLevelBytes(this._format, width, height);
+      if (!hasMipmaps || (width === 1 && height === 1)) break;
+      width = Math.max(1, width >> 1);
+      height = Math.max(1, height >> 1);
+    }
+    bytes *= faceCount;
+
+    let stats = this._device._stats;
+    stats.texture += bytes - this._bytes;
+    if (!this._counted) {
+      stats.textureCount++;
+      this._counted = true;
+    }
+    this._bytes = bytes;
   }
 
   /**
@@ -50,7 +87,11 @@ export default class Texture {
     let gl = this._device._gl;
     gl.deleteTexture(this._glID);
 
-    this._device._stats.tex -= this.bytes;
+    let stats = this._device._stats;
+    stats.texture -= this._bytes;
+    if (this._counted) stats.textureCount--;
+    this._bytes = 0;
+    this._counted = false;
     this._glID = _nullWebGLTexture;
   }
 }

@@ -7331,7 +7331,7 @@
     module.exports = exports["default"];
   }, {
     "../../renderer/enums": 423,
-    "../../renderer/scene/light": 449,
+    "../../renderer/scene/light": 450,
     "../components/CCComponent": 182,
     "../platform/CCClassDecorator": 274,
     "../platform/CCEnum": 275,
@@ -11824,7 +11824,7 @@
     module.exports = exports["default"];
   }, {
     "../../../../renderer/gfx": 428,
-    "../../../../renderer/memop/recycle-pool": 443,
+    "../../../../renderer/memop/recycle-pool": 444,
     "../../../assets/material/material-variant": 164,
     "../../../platform/CCClassDecorator": 274,
     "../../../renderer/assembler": 303,
@@ -12416,7 +12416,7 @@
     module.exports = exports["default"];
   }, {
     "../../../../renderer/gfx": 428,
-    "../../../../renderer/memop/pool": 442,
+    "../../../../renderer/memop/pool": 443,
     "../../../platform/CCClassDecorator": 274,
     "../../../value-types": 395,
     "../animator/curve-range": 32,
@@ -12745,7 +12745,7 @@
       } ]);
     }();
   }, {
-    "../../../../../external/cannon/cannon": 492
+    "../../../../../external/cannon/cannon": 493
   } ],
   53: [ function(require, module, exports) {
     "use strict";
@@ -12967,7 +12967,7 @@
     _CannonSharedBody = CannonSharedBody;
     CannonSharedBody.sharedBodiesMap = new Map();
   }, {
-    "../../../../../external/cannon/cannon": 492,
+    "../../../../../external/cannon/cannon": 493,
     "../framework/physics-enum": 78,
     "../framework/util": 82,
     "./cannon-util": 54
@@ -13193,7 +13193,7 @@
       skipBackFaces: false
     };
   }, {
-    "../../../../../external/cannon/cannon": 492,
+    "../../../../../external/cannon/cannon": 493,
     "../framework/util": 82,
     "./cannon-shared-body": 53,
     "./cannon-util": 54,
@@ -13307,7 +13307,7 @@
       } ]);
     }(_cannonShape.CannonShape);
   }, {
-    "../../../../../../external/cannon/cannon": 492,
+    "../../../../../../external/cannon/cannon": 493,
     "../cannon-util": 54,
     "./cannon-shape": 58
   } ],
@@ -13481,7 +13481,7 @@
     }();
     CannonShape.idToMaterial = {};
   }, {
-    "../../../../../../external/cannon/cannon": 492,
+    "../../../../../../external/cannon/cannon": 493,
     "../../framework/util": 82,
     "../cannon-util": 54
   } ],
@@ -13576,7 +13576,7 @@
       } ]);
     }(_cannonShape.CannonShape);
   }, {
-    "../../../../../../external/cannon/cannon": 492,
+    "../../../../../../external/cannon/cannon": 493,
     "../cannon-util": 54,
     "./cannon-shape": 58
   } ],
@@ -14226,7 +14226,7 @@
     }
     window && (window.CANNON = _cannon["default"]);
   }, {
-    "../../../../../external/cannon/cannon": 492,
+    "../../../../../external/cannon/cannon": 493,
     "../cannon/instantiate": 56
   } ],
   69: [ function(require, module, exports) {
@@ -26168,7 +26168,7 @@
     "../../../renderer/core/pass": 419,
     "../../../renderer/core/technique": 421,
     "../../../renderer/enums": 423,
-    "../../../renderer/types": 452,
+    "../../../renderer/types": 453,
     "./effect": 161
   } ],
   160: [ function(require, module, exports) {
@@ -26287,7 +26287,7 @@
     cc.EffectVariant = EffectVariant;
     module.exports = exports["default"];
   }, {
-    "../../../renderer/murmurhash2_gc": 446,
+    "../../../renderer/murmurhash2_gc": 447,
     "./effect-base": 158,
     "./utils": 165
   } ],
@@ -27328,7 +27328,7 @@
     });
     module.exports = cc.Camera = Camera;
   }, {
-    "../../renderer/scene/camera": 448,
+    "../../renderer/scene/camera": 449,
     "../CCGame": 103,
     "../geom-utils": 228,
     "../renderer/index": 323,
@@ -37929,7 +37929,7 @@
     module.exports = exports["default"];
   }, {
     "../../renderer/gfx": 428,
-    "../../renderer/memop/recycle-pool": 443,
+    "../../renderer/memop/recycle-pool": 444,
     "../value-types": 395,
     "./aabb": 224,
     "./distance": 225,
@@ -40934,7 +40934,7 @@
     }
     b2.maxPolygonVertices = 8;
   }, {
-    "../../../external/box2d/box2d": 491
+    "../../../external/box2d/box2d": 492
   } ],
   253: [ function(require, module, exports) {
     "use strict";
@@ -49213,8 +49213,8 @@
     "../../renderer/core/input-assembler": 418,
     "../../renderer/core/pass": 419,
     "../../renderer/gfx": 428,
-    "../../renderer/renderers/forward-renderer": 447,
-    "../../renderer/scene/scene": 451,
+    "../../renderer/renderers/forward-renderer": 448,
+    "../../renderer/scene/scene": 452,
     "./canvas": 307,
     "./canvas/Device": 304,
     "./canvas/Texture2D": 305,
@@ -55118,8 +55118,8 @@
     module.exports = ModelBatcher;
   }, {
     "../../../renderer/core/input-assembler": 418,
-    "../../../renderer/memop/recycle-pool": 443,
-    "../../../renderer/scene/model": 450,
+    "../../../renderer/memop/recycle-pool": 444,
+    "../../../renderer/scene/model": 451,
     "../../assets/material/CCMaterial": 157,
     "../../platform/id-generater": 291,
     "./mesh-buffer": 364,
@@ -56903,6 +56903,18 @@
       }
     }
     cc.profiler = module.exports = {
+      getStats: function getStats() {
+        var renderer = cc.renderer;
+        var stats = renderer && renderer.device && renderer.device._stats;
+        return {
+          version: 1,
+          drawCalls: renderer ? renderer.drawCalls : 0,
+          textureBytes: stats ? stats.texture : 0,
+          textureCount: stats ? stats.textureCount : 0,
+          vertexBufferBytes: stats ? stats.vb : 0,
+          indexBufferBytes: stats ? stats.ib : 0
+        };
+      },
       isShowingStats: function isShowingStats() {
         return _showFPS;
       },
@@ -65717,7 +65729,7 @@
     "../../core/value-types": 395,
     "../enums": 423,
     "../gfx": 428,
-    "../memop": 440,
+    "../memop": 441,
     "./program-lib": 420,
     "./view": 422
   } ],
@@ -66614,6 +66626,7 @@
         this._caps = {};
         this._stats = {
           texture: 0,
+          textureCount: 0,
           vb: 0,
           ib: 0,
           drawcalls: 0
@@ -66982,7 +66995,7 @@
     "./enums": 425,
     "./state": 432,
     "./texture-2d": 433,
-    "./texture-cube": 434
+    "./texture-cube": 435
   } ],
   425: [ function(require, module, exports) {
     "use strict";
@@ -67564,7 +67577,7 @@
         }
         var gl = this._device._gl;
         gl.deleteBuffer(this._glID);
-        this._device._stats.ib -= this.bytes;
+        this._device._stats.ib -= this._bytes;
         this._glID = -1;
       };
       _proto.update = function update(byteOffset, data) {
@@ -67579,6 +67592,7 @@
             return;
           }
           this._needExpandDataStore = true;
+          this._device._stats.ib += byteOffset + data.byteLength - this._bytes;
           this._bytes = byteOffset + data.byteLength;
           this._numIndices = this._bytes / this._bytesPerIndex;
         }
@@ -67598,6 +67612,11 @@
         key: "count",
         get: function get() {
           return this._numIndices;
+        }
+      }, {
+        key: "bytes",
+        get: function get() {
+          return this._bytes;
         }
       } ]);
     }();
@@ -67650,11 +67669,11 @@
     "./index-buffer": 427,
     "./program": 430,
     "./render-buffer": 431,
-    "./texture": 435,
+    "./texture": 436,
     "./texture-2d": 433,
-    "./texture-cube": 434,
-    "./vertex-buffer": 436,
-    "./vertex-format": 437
+    "./texture-cube": 435,
+    "./vertex-buffer": 437,
+    "./vertex-format": 438
   } ],
   429: [ function(require, module, exports) {
     "use strict";
@@ -68024,6 +68043,7 @@
         }
         this._setTexInfo();
         this._device._restoreTexture(0);
+        this._updateBytes(1, this._genMipmap);
       };
       _proto.updateSubImage = function updateSubImage(options) {
         var gl = this._device._gl;
@@ -68130,9 +68150,58 @@
   }, {
     "./enums": 425,
     "./misc": 429,
-    "./texture": 435
+    "./texture": 436
   } ],
   434: [ function(require, module, exports) {
+    "use strict";
+    exports.__esModule = true;
+    exports.getTextureLevelBytes = getTextureLevelBytes;
+    var BYTES_PER_PIXEL = {
+      9: 1,
+      10: 1,
+      11: 2,
+      12: 2,
+      13: 2,
+      14: 2,
+      15: 3,
+      16: 4,
+      17: 6,
+      18: 8,
+      19: 12,
+      20: 16,
+      21: 4,
+      22: 4,
+      23: 3,
+      24: 4,
+      25: 2,
+      26: 4,
+      27: 4
+    };
+    var BYTES_PER_4X4_BLOCK = {
+      0: 8,
+      1: 8,
+      2: 16,
+      3: 16,
+      4: 8,
+      28: 8,
+      29: 16
+    };
+    var ASTC_BLOCKS = [ [ 4, 4 ], [ 5, 4 ], [ 5, 5 ], [ 6, 5 ], [ 6, 6 ], [ 8, 5 ], [ 8, 6 ], [ 8, 8 ], [ 10, 5 ], [ 10, 6 ], [ 10, 8 ], [ 10, 10 ], [ 12, 10 ], [ 12, 12 ] ];
+    function getTextureLevelBytes(format, width, height) {
+      var bytesPerPixel = BYTES_PER_PIXEL[format];
+      if (void 0 !== bytesPerPixel) return width * height * bytesPerPixel;
+      var blockBytes = BYTES_PER_4X4_BLOCK[format];
+      if (void 0 !== blockBytes) return Math.ceil(width / 4) * Math.ceil(height / 4) * blockBytes;
+      if (5 === format || 6 === format) return Math.max(width, 16) * Math.max(height, 8) / 4;
+      if (7 === format || 8 === format) return Math.max(width, 8) * Math.max(height, 8) / 2;
+      if (format >= 30 && format <= 57) {
+        var _ASTC_BLOCKS = ASTC_BLOCKS[(format - 30) % 14], blockWidth = _ASTC_BLOCKS[0], blockHeight = _ASTC_BLOCKS[1];
+        return Math.ceil(width / blockWidth) * Math.ceil(height / blockHeight) * 16;
+      }
+      return width * height * 4;
+    }
+  }, {} ],
+  435: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -68205,6 +68274,7 @@
         }
         this._setTexInfo();
         this._device._restoreTexture(0);
+        this._updateBytes(6, this._genMipmaps);
       };
       _proto.updateSubImage = function updateSubImage(options) {
         var gl = this._device._gl;
@@ -68291,13 +68361,40 @@
   }, {
     "./enums": 425,
     "./misc": 429,
-    "./texture": 435
+    "./texture": 436
   } ],
-  435: [ function(require, module, exports) {
+  436: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
     var _enums = require("./enums");
+    var _textureBytes = require("./texture-bytes");
+    function _defineProperties(e, r) {
+      for (var t = 0; t < r.length; t++) {
+        var o = r[t];
+        o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), 
+        Object.defineProperty(e, _toPropertyKey(o.key), o);
+      }
+    }
+    function _createClass(e, r, t) {
+      return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", {
+        writable: !1
+      }), e;
+    }
+    function _toPropertyKey(t) {
+      var i = _toPrimitive(t, "string");
+      return "symbol" == typeof i ? i : i + "";
+    }
+    function _toPrimitive(t, r) {
+      if ("object" != typeof t || !t) return t;
+      var e = t[Symbol.toPrimitive];
+      if (void 0 !== e) {
+        var i = e.call(t, r || "default");
+        if ("object" != typeof i) return i;
+        throw new TypeError("@@toPrimitive must return a primitive value.");
+      }
+      return ("string" === r ? String : Number)(t);
+    }
     var _nullWebGLTexture = null;
     var _textureID = 0;
     var Texture = exports["default"] = function() {
@@ -68316,8 +68413,29 @@
         this._format = _enums.enums.TEXTURE_FMT_RGBA8;
         this._target = -1;
         this._id = _textureID++;
+        this._bytes = 0;
+        this._counted = false;
       }
       var _proto = Texture.prototype;
+      _proto._updateBytes = function _updateBytes(faceCount, hasMipmaps) {
+        var bytes = 0;
+        var width = this._width;
+        var height = this._height;
+        while (true) {
+          bytes += (0, _textureBytes.getTextureLevelBytes)(this._format, width, height);
+          if (!hasMipmaps || 1 === width && 1 === height) break;
+          width = Math.max(1, width >> 1);
+          height = Math.max(1, height >> 1);
+        }
+        bytes *= faceCount;
+        var stats = this._device._stats;
+        stats.texture += bytes - this._bytes;
+        if (!this._counted) {
+          stats.textureCount++;
+          this._counted = true;
+        }
+        this._bytes = bytes;
+      };
       _proto.destroy = function destroy() {
         if (this._glID === _nullWebGLTexture) {
           console.error("The texture already destroyed");
@@ -68325,16 +68443,26 @@
         }
         var gl = this._device._gl;
         gl.deleteTexture(this._glID);
-        this._device._stats.tex -= this.bytes;
+        var stats = this._device._stats;
+        stats.texture -= this._bytes;
+        this._counted && stats.textureCount--;
+        this._bytes = 0;
+        this._counted = false;
         this._glID = _nullWebGLTexture;
       };
-      return Texture;
+      return _createClass(Texture, [ {
+        key: "bytes",
+        get: function get() {
+          return this._bytes;
+        }
+      } ]);
     }();
     module.exports = exports["default"];
   }, {
-    "./enums": 425
+    "./enums": 425,
+    "./texture-bytes": 434
   } ],
-  436: [ function(require, module, exports) {
+  437: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -68386,7 +68514,7 @@
         }
         var gl = this._device._gl;
         gl.deleteBuffer(this._glID);
-        this._device._stats.vb -= this.bytes;
+        this._device._stats.vb -= this._bytes;
         this._glID = -1;
       };
       _proto.update = function update(byteOffset, data) {
@@ -68401,6 +68529,7 @@
             return;
           }
           this._needExpandDataStore = true;
+          this._device._stats.vb += byteOffset + data.byteLength - this._bytes;
           this._bytes = byteOffset + data.byteLength;
           this._numVertices = this._bytes / this._bytesPerVertex;
         }
@@ -68424,6 +68553,11 @@
         get: function get() {
           return this._numVertices;
         }
+      }, {
+        key: "bytes",
+        get: function get() {
+          return this._bytes;
+        }
       } ]);
     }();
     var _default = exports["default"] = VertexBuffer;
@@ -68431,7 +68565,7 @@
   }, {
     "./enums": 425
   } ],
-  437: [ function(require, module, exports) {
+  438: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -68482,10 +68616,10 @@
     }();
     module.exports = exports["default"];
   }, {
-    "../murmurhash2_gc": 446,
+    "../murmurhash2_gc": 447,
     "./enums": 425
   } ],
-  438: [ function(require, module, exports) {
+  439: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -68505,7 +68639,7 @@
     }();
     module.exports = exports["default"];
   }, {} ],
-  439: [ function(require, module, exports) {
+  440: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -68593,9 +68727,9 @@
     }();
     module.exports = exports["default"];
   }, {
-    "./timsort": 444
+    "./timsort": 445
   } ],
-  440: [ function(require, module, exports) {
+  441: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports.TypedArrayPool = exports.RecyclePool = exports.Pool = exports.LinkedArray = exports.FixedArray = exports.CircularPool = void 0;
@@ -68617,14 +68751,14 @@
       };
     }
   }, {
-    "./circular-pool": 438,
-    "./fixed-array": 439,
-    "./linked-array": 441,
-    "./pool": 442,
-    "./recycle-pool": 443,
-    "./typed-array-pool": 445
+    "./circular-pool": 439,
+    "./fixed-array": 440,
+    "./linked-array": 442,
+    "./pool": 443,
+    "./recycle-pool": 444,
+    "./typed-array-pool": 446
   } ],
-  441: [ function(require, module, exports) {
+  442: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -68719,9 +68853,9 @@
     }();
     module.exports = exports["default"];
   }, {
-    "./pool": 442
+    "./pool": 443
   } ],
-  442: [ function(require, module, exports) {
+  443: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -68761,7 +68895,7 @@
     }();
     module.exports = exports["default"];
   }, {} ],
-  443: [ function(require, module, exports) {
+  444: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -68841,9 +68975,9 @@
     cc.RecyclePool = RecyclePool;
     module.exports = exports["default"];
   }, {
-    "./timsort": 444
+    "./timsort": 445
   } ],
-  444: [ function(require, module, exports) {
+  445: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = _default;
@@ -69304,7 +69438,7 @@
     }
     module.exports = exports["default"];
   }, {} ],
-  445: [ function(require, module, exports) {
+  446: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -69394,7 +69528,7 @@
     };
     module.exports = exports["default"];
   }, {} ],
-  446: [ function(require, module, exports) {
+  447: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = murmurhash2_32_gc;
@@ -69427,7 +69561,7 @@
     }
     module.exports = exports["default"];
   }, {} ],
-  447: [ function(require, module, exports) {
+  448: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -69684,9 +69818,9 @@
     "../../core/value-types": 395,
     "../core/base-renderer": 417,
     "../enums": 423,
-    "../memop": 440
+    "../memop": 441
   } ],
-  448: [ function(require, module, exports) {
+  449: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -69961,7 +70095,7 @@
     "../../core/value-types": 395,
     "../enums": 423
   } ],
-  449: [ function(require, module, exports) {
+  450: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -70277,7 +70411,7 @@
     "../enums": 423,
     "../gfx": 428
   } ],
-  450: [ function(require, module, exports) {
+  451: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -70317,7 +70451,7 @@
     }();
     module.exports = exports["default"];
   }, {} ],
-  451: [ function(require, module, exports) {
+  452: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -70400,9 +70534,9 @@
     var _default = exports["default"] = Scene;
     module.exports = exports["default"];
   }, {
-    "../memop": 440
+    "../memop": 441
   } ],
-  452: [ function(require, module, exports) {
+  453: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports.getClassName = exports.enums2default = exports.ctor2enums = void 0;
@@ -70499,7 +70633,7 @@
     "./enums": 423,
     "./gfx/texture-2d": 433
   } ],
-  453: [ function(require, module, exports) {
+  454: [ function(require, module, exports) {
     "use strict";
     var codec = require("../compression/ZipUtils");
     var zlib = require("../compression/zlib.min");
@@ -71159,7 +71293,7 @@
     "../core/platform/CCSAXParser": 280,
     "../core/platform/js": 295
   } ],
-  454: [ function(require, module, exports) {
+  455: [ function(require, module, exports) {
     "use strict";
     var _valueTypes = require("../core/value-types");
     var _materialVariant = _interopRequireDefault(require("../core/assets/material/material-variant"));
@@ -72012,7 +72146,7 @@
     "../core/renderer/render-flow": 324,
     "../core/value-types": 395
   } ],
-  455: [ function(require, module, exports) {
+  456: [ function(require, module, exports) {
     "use strict";
     require("./CCTMXXMLParser");
     require("./CCTiledMapAsset");
@@ -72437,13 +72571,13 @@
       return [];
     }, false);
   }, {
-    "./CCTMXXMLParser": 453,
-    "./CCTiledLayer": 454,
-    "./CCTiledMapAsset": 456,
-    "./CCTiledObjectGroup": 458,
-    "./CCTiledTile": 459
+    "./CCTMXXMLParser": 454,
+    "./CCTiledLayer": 455,
+    "./CCTiledMapAsset": 457,
+    "./CCTiledObjectGroup": 459,
+    "./CCTiledTile": 460
   } ],
-  456: [ function(require, module, exports) {
+  457: [ function(require, module, exports) {
     "use strict";
     var TiledMapAsset = cc.Class({
       name: "cc.TiledMapAsset",
@@ -72475,7 +72609,7 @@
     cc.TiledMapAsset = TiledMapAsset;
     module.exports = TiledMapAsset;
   }, {} ],
-  457: [ function(require, module, exports) {
+  458: [ function(require, module, exports) {
     "use strict";
     var _inputAssembler = _interopRequireDefault(require("../renderer/core/input-assembler"));
     function _interopRequireDefault(e) {
@@ -72518,7 +72652,7 @@
   }, {
     "../renderer/core/input-assembler": 418
   } ],
-  458: [ function(require, module, exports) {
+  459: [ function(require, module, exports) {
     "use strict";
     var TiledObjectGroup = cc.Class({
       name: "cc.TiledObjectGroup",
@@ -72680,7 +72814,7 @@
     });
     cc.TiledObjectGroup = module.exports = TiledObjectGroup;
   }, {} ],
-  459: [ function(require, module, exports) {
+  460: [ function(require, module, exports) {
     "use strict";
     var TiledTile = cc.Class({
       name: "cc.TiledTile",
@@ -72760,19 +72894,19 @@
     });
     cc.TiledTile = module.exports = TiledTile;
   }, {} ],
-  460: [ function(require, module, exports) {
+  461: [ function(require, module, exports) {
     "use strict";
     require("./CCTiledMap");
     require("./CCTiledMapRenderDataList");
     require("./tiledmap-buffer");
     require("./tmx-layer-assembler");
   }, {
-    "./CCTiledMap": 455,
-    "./CCTiledMapRenderDataList": 457,
-    "./tiledmap-buffer": 461,
-    "./tmx-layer-assembler": 462
+    "./CCTiledMap": 456,
+    "./CCTiledMapRenderDataList": 458,
+    "./tiledmap-buffer": 462,
+    "./tmx-layer-assembler": 463
   } ],
-  461: [ function(require, module, exports) {
+  462: [ function(require, module, exports) {
     "use strict";
     var TiledMapBuffer = cc.Class({
       name: "cc.TiledMapBuffer",
@@ -72795,7 +72929,7 @@
   }, {
     "../core/renderer/webgl/quad-buffer": 366
   } ],
-  462: [ function(require, module, exports) {
+  463: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -73174,10 +73308,10 @@
     "../core/renderer/render-flow": 324,
     "../core/renderer/webgl/vertex-format": 369,
     "../core/value-types": 395,
-    "./CCTiledLayer": 454,
-    "./CCTiledMap": 455
+    "./CCTiledLayer": 455,
+    "./CCTiledMap": 456
   } ],
-  463: [ function(require, module, exports) {
+  464: [ function(require, module, exports) {
     "use strict";
     var VideoPlayerImpl = require("./video-player-impl");
     var EventType = VideoPlayerImpl.EventType;
@@ -73434,9 +73568,9 @@
     });
     cc.VideoPlayer = module.exports = VideoPlayer;
   }, {
-    "./video-player-impl": 464
+    "./video-player-impl": 465
   } ],
-  464: [ function(require, module, exports) {
+  465: [ function(require, module, exports) {
     "use strict";
     var utils = require("../core/platform/utils");
     var sys = require("../core/platform/CCSys");
@@ -73831,7 +73965,7 @@
     "../core/platform/CCSys": 282,
     "../core/platform/utils": 298
   } ],
-  465: [ function(require, module, exports) {
+  466: [ function(require, module, exports) {
     "use strict";
     var WebViewImpl = require("./webview-impl");
     var EventType = WebViewImpl.EventType;
@@ -73921,9 +74055,9 @@
     });
     cc.WebView = module.exports = WebView;
   }, {
-    "./webview-impl": 466
+    "./webview-impl": 467
   } ],
-  466: [ function(require, module, exports) {
+  467: [ function(require, module, exports) {
     "use strict";
     var utils = require("../core/platform/utils");
     var sys = require("../core/platform/CCSys");
@@ -74182,7 +74316,7 @@
     "../core/platform/CCSys": 282,
     "../core/platform/utils": 298
   } ],
-  467: [ function(require, module, exports) {
+  468: [ function(require, module, exports) {
     "use strict";
     require("./cocos2d/core");
     require("./cocos2d/animation");
@@ -74206,15 +74340,15 @@
     "./cocos2d/deprecated": 407,
     "./cocos2d/particle": 413,
     "./cocos2d/particle/CCParticleAsset": 410,
-    "./cocos2d/tilemap": 460,
-    "./cocos2d/tilemap/CCTiledMapAsset": 456,
-    "./cocos2d/videoplayer/CCVideoPlayer": 463,
-    "./cocos2d/webview/CCWebView": 465,
-    "./extensions/ccpool/CCNodePool": 468,
-    "./extensions/dragonbones": 478,
-    "./extensions/spine": 483
+    "./cocos2d/tilemap": 461,
+    "./cocos2d/tilemap/CCTiledMapAsset": 457,
+    "./cocos2d/videoplayer/CCVideoPlayer": 464,
+    "./cocos2d/webview/CCWebView": 466,
+    "./extensions/ccpool/CCNodePool": 469,
+    "./extensions/dragonbones": 479,
+    "./extensions/spine": 484
   } ],
-  468: [ function(require, module, exports) {
+  469: [ function(require, module, exports) {
     "use strict";
     cc.NodePool = function(poolHandlerComp) {
       this.poolHandlerComp = poolHandlerComp;
@@ -74250,7 +74384,7 @@
     };
     module.exports = cc.NodePool;
   }, {} ],
-  469: [ function(require, module, exports) {
+  470: [ function(require, module, exports) {
     "use strict";
     var MaxCacheTime = 30;
     var FrameTime = 1 / 60;
@@ -74626,7 +74760,7 @@
       return true;
     }, module.exports = ArmatureCache;
   }, {} ],
-  470: [ function(require, module, exports) {
+  471: [ function(require, module, exports) {
     "use strict";
     var RenderComponent = require("../../cocos2d/core/components/CCRenderComponent");
     var EventTarget = require("../../cocos2d/core/event/event-target");
@@ -75082,10 +75216,10 @@
     "../../cocos2d/core/event/event-target": 220,
     "../../cocos2d/core/graphics/graphics": 236,
     "../../cocos2d/core/renderer/render-flow": 324,
-    "./ArmatureCache": 469,
-    "./AttachUtil": 471
+    "./ArmatureCache": 470,
+    "./AttachUtil": 472
   } ],
-  471: [ function(require, module, exports) {
+  472: [ function(require, module, exports) {
     "use strict";
     var _mat = _interopRequireDefault(require("../../cocos2d/core/value-types/mat4"));
     function _interopRequireDefault(e) {
@@ -75425,7 +75559,7 @@
     "../../cocos2d/core/renderer/render-flow": 324,
     "../../cocos2d/core/value-types/mat4": 397
   } ],
-  472: [ function(require, module, exports) {
+  473: [ function(require, module, exports) {
     "use strict";
     var EventTarget = require("../../cocos2d/core/event/event-target");
     dragonBones.CCArmatureDisplay = cc.Class({
@@ -75500,7 +75634,7 @@
   }, {
     "../../cocos2d/core/event/event-target": 220
   } ],
-  473: [ function(require, module, exports) {
+  474: [ function(require, module, exports) {
     "use strict";
     var BaseObject = dragonBones.BaseObject, BaseFactory = dragonBones.BaseFactory;
     var CCFactory = dragonBones.CCFactory = cc.Class({
@@ -75598,7 +75732,7 @@
       }
     });
   }, {} ],
-  474: [ function(require, module, exports) {
+  475: [ function(require, module, exports) {
     "use strict";
     var _mat = _interopRequireDefault(require("../../cocos2d/core/value-types/mat4"));
     function _interopRequireDefault(e) {
@@ -75871,7 +76005,7 @@
   }, {
     "../../cocos2d/core/value-types/mat4": 397
   } ],
-  475: [ function(require, module, exports) {
+  476: [ function(require, module, exports) {
     "use strict";
     dragonBones.CCTextureAtlasData = cc.Class({
       extends: dragonBones.TextureAtlasData,
@@ -75937,7 +76071,7 @@
       }
     });
   }, {} ],
-  476: [ function(require, module, exports) {
+  477: [ function(require, module, exports) {
     "use strict";
     var ArmatureCache = (true, require("./ArmatureCache").sharedCache);
     var DragonBonesAsset = cc.Class({
@@ -76008,9 +76142,9 @@
     });
     dragonBones.DragonBonesAsset = module.exports = DragonBonesAsset;
   }, {
-    "./ArmatureCache": 469
+    "./ArmatureCache": 470
   } ],
-  477: [ function(require, module, exports) {
+  478: [ function(require, module, exports) {
     "use strict";
     var ArmatureCache = (true, require("./ArmatureCache").sharedCache);
     var DragonBonesAtlasAsset = cc.Class({
@@ -76074,9 +76208,9 @@
     });
     dragonBones.DragonBonesAtlasAsset = module.exports = DragonBonesAtlasAsset;
   }, {
-    "./ArmatureCache": 469
+    "./ArmatureCache": 470
   } ],
-  478: [ function(require, module, exports) {
+  479: [ function(require, module, exports) {
     "use strict";
     var _global = "undefined" === typeof window ? global : window;
     true;
@@ -76176,18 +76310,18 @@
       require("./webgl-assembler");
     }
   }, {
-    "./ArmatureCache": 469,
-    "./ArmatureDisplay": 470,
-    "./CCArmatureDisplay": 472,
-    "./CCFactory": 473,
-    "./CCSlot": 474,
-    "./CCTextureData": 475,
-    "./DragonBonesAsset": 476,
-    "./DragonBonesAtlasAsset": 477,
-    "./lib/dragonBones": 479,
-    "./webgl-assembler": 480
+    "./ArmatureCache": 470,
+    "./ArmatureDisplay": 471,
+    "./CCArmatureDisplay": 473,
+    "./CCFactory": 474,
+    "./CCSlot": 475,
+    "./CCTextureData": 476,
+    "./DragonBonesAsset": 477,
+    "./DragonBonesAtlasAsset": 478,
+    "./lib/dragonBones": 480,
+    "./webgl-assembler": 481
   } ],
-  479: [ function(require, module, exports) {
+  480: [ function(require, module, exports) {
     "use strict";
     var __extends = (void 0, function() {
       var extendStatics = Object.setPrototypeOf || {
@@ -85000,7 +85134,7 @@
     })(dragonBones || (dragonBones = {}));
     module.exports = dragonBones;
   }, {} ],
-  480: [ function(require, module, exports) {
+  481: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -85281,9 +85415,9 @@
     "../../cocos2d/core/renderer/assembler": 303,
     "../../cocos2d/core/renderer/render-flow": 324,
     "../../cocos2d/core/value-types/mat4": 397,
-    "./ArmatureDisplay": 470
+    "./ArmatureDisplay": 471
   } ],
-  481: [ function(require, module, exports) {
+  482: [ function(require, module, exports) {
     "use strict";
     var _mat = _interopRequireDefault(require("../../cocos2d/core/value-types/mat4"));
     function _interopRequireDefault(e) {
@@ -85570,7 +85704,7 @@
     "../../cocos2d/core/renderer/render-flow": 324,
     "../../cocos2d/core/value-types/mat4": 397
   } ],
-  482: [ function(require, module, exports) {
+  483: [ function(require, module, exports) {
     "use strict";
     var TrackEntryListeners = require("./track-entry-listeners");
     var RenderComponent = require("../../cocos2d/core/components/CCRenderComponent");
@@ -86206,12 +86340,12 @@
     "../../cocos2d/core/components/CCRenderComponent": 193,
     "../../cocos2d/core/graphics/graphics": 236,
     "../../cocos2d/core/renderer/render-flow": 324,
-    "./AttachUtil": 481,
-    "./lib/spine": 484,
-    "./skeleton-cache": 485,
-    "./track-entry-listeners": 489
+    "./AttachUtil": 482,
+    "./lib/spine": 485,
+    "./skeleton-cache": 486,
+    "./track-entry-listeners": 490
   } ],
-  483: [ function(require, module, exports) {
+  484: [ function(require, module, exports) {
     "use strict";
     var _global = "undefined" === typeof window ? global : window;
     var _isUseSpine = true;
@@ -86253,14 +86387,14 @@
       require("./spine-assembler");
     }
   }, {
-    "./Skeleton": 482,
-    "./lib/spine": 484,
-    "./skeleton-data": 486,
-    "./skeleton-texture": 487,
-    "./spine-assembler": 488,
-    "./vertex-effect-delegate": 490
+    "./Skeleton": 483,
+    "./lib/spine": 485,
+    "./skeleton-data": 487,
+    "./skeleton-texture": 488,
+    "./spine-assembler": 489,
+    "./vertex-effect-delegate": 491
   } ],
-  484: [ function(require, module, exports) {
+  485: [ function(require, module, exports) {
     "use strict";
     var __extends = (void 0, function() {
       var _extendStatics = function extendStatics(d, b) {
@@ -93562,7 +93696,7 @@
     })(spine || (spine = {}));
     module.exports = spine;
   }, {} ],
-  485: [ function(require, module, exports) {
+  486: [ function(require, module, exports) {
     "use strict";
     var TrackEntryListeners = require("./track-entry-listeners");
     var spine = require("./lib/spine");
@@ -94021,10 +94155,10 @@
     SkeletonCache.sharedCache = new SkeletonCache();
     module.exports = SkeletonCache;
   }, {
-    "./lib/spine": 484,
-    "./track-entry-listeners": 489
+    "./lib/spine": 485,
+    "./track-entry-listeners": 490
   } ],
-  486: [ function(require, module, exports) {
+  487: [ function(require, module, exports) {
     "use strict";
     var SkeletonCache = (true, require("./skeleton-cache").sharedCache);
     var SkeletonData = cc.Class({
@@ -94173,9 +94307,9 @@
     });
     sp.SkeletonData = module.exports = SkeletonData;
   }, {
-    "./skeleton-cache": 485
+    "./skeleton-cache": 486
   } ],
-  487: [ function(require, module, exports) {
+  488: [ function(require, module, exports) {
     "use strict";
     sp.SkeletonTexture = cc.Class({
       name: "sp.SkeletonTexture",
@@ -94197,7 +94331,7 @@
       dispose: function dispose() {}
     });
   }, {} ],
-  488: [ function(require, module, exports) {
+  489: [ function(require, module, exports) {
     "use strict";
     exports.__esModule = true;
     exports["default"] = void 0;
@@ -94699,10 +94833,10 @@
     "../../cocos2d/core/renderer/assembler": 303,
     "../../cocos2d/core/renderer/render-flow": 324,
     "../../cocos2d/core/renderer/webgl/vertex-format": 369,
-    "./Skeleton": 482,
-    "./lib/spine": 484
+    "./Skeleton": 483,
+    "./lib/spine": 485
   } ],
-  489: [ function(require, module, exports) {
+  490: [ function(require, module, exports) {
     "use strict";
     var TrackEntryListeners = function TrackEntryListeners() {
       this.start = null;
@@ -94718,7 +94852,7 @@
     };
     module.exports = TrackEntryListeners;
   }, {} ],
-  490: [ function(require, module, exports) {
+  491: [ function(require, module, exports) {
     "use strict";
     var spine = require("./lib/spine");
     sp.VertexEffectDelegate = cc.Class({
@@ -94763,9 +94897,9 @@
     });
     module.exports = sp.VertexEffectDelegate;
   }, {
-    "./lib/spine": 484
+    "./lib/spine": 485
   } ],
-  491: [ function(require, module, exports) {
+  492: [ function(require, module, exports) {
     "use strict";
     (function(global, factory) {
       "object" === typeof exports && "undefined" !== typeof module ? factory(exports) : "function" === typeof define && define.amd ? define([ "exports" ], factory) : factory(global.box2d = {});
@@ -109754,7 +109888,7 @@
       });
     });
   }, {} ],
-  492: [ function(require, module, exports) {
+  493: [ function(require, module, exports) {
     "use strict";
     !function(e) {
       if ("object" == typeof exports && "undefined" != typeof module) module.exports = e(); else if ("function" == typeof define && define.amd) define([], e); else {
@@ -116926,7 +117060,7 @@
       }, {}, [ 2 ])(2);
     });
   }, {} ],
-  493: [ function(require, module, exports) {
+  494: [ function(require, module, exports) {
     "use strict";
     var _global = "undefined" === typeof window ? global : window;
     _global.cc = _global.cc || {};
@@ -116949,18 +117083,18 @@
   }, {
     "./cocos2d": 408,
     "./cocos2d/core/predefine": 299,
-    "./extends": 467,
+    "./extends": 468,
     "./package": void 0,
-    "./polyfill/array": 495,
-    "./polyfill/array-buffer": 494,
-    "./polyfill/misc": 496,
-    "./polyfill/number": 497,
-    "./polyfill/object": 498,
-    "./polyfill/string": 499,
-    "./polyfill/typescript": 500,
-    "./predefine": 501
+    "./polyfill/array": 496,
+    "./polyfill/array-buffer": 495,
+    "./polyfill/misc": 497,
+    "./polyfill/number": 498,
+    "./polyfill/object": 499,
+    "./polyfill/string": 500,
+    "./polyfill/typescript": 501,
+    "./predefine": 502
   } ],
-  494: [ function(require, module, exports) {
+  495: [ function(require, module, exports) {
     "use strict";
     if (!ArrayBuffer.isView) {
       var TypedArray = Object.getPrototypeOf(Int8Array);
@@ -116973,7 +117107,7 @@
       };
     }
   }, {} ],
-  495: [ function(require, module, exports) {
+  496: [ function(require, module, exports) {
     "use strict";
     Array.isArray || (Array.isArray = function(arg) {
       return "[object Array]" === Object.prototype.toString.call(arg);
@@ -116990,7 +117124,7 @@
       return -1 !== this.indexOf(value);
     });
   }, {} ],
-  496: [ function(require, module, exports) {
+  497: [ function(require, module, exports) {
     "use strict";
     Math.sign || (Math.sign = function(x) {
       x = +x;
@@ -117016,12 +117150,12 @@
       };
     }
   }, {} ],
-  497: [ function(require, module, exports) {
+  498: [ function(require, module, exports) {
     "use strict";
     Number.parseFloat = Number.parseFloat || parseFloat;
     Number.parseInt = Number.parseInt || parseInt;
   }, {} ],
-  498: [ function(require, module, exports) {
+  499: [ function(require, module, exports) {
     "use strict";
     Object.assign || (Object.assign = function(target, source) {
       return cc.js.mixin(target, source);
@@ -117037,7 +117171,7 @@
       return descriptors;
     });
   }, {} ],
-  499: [ function(require, module, exports) {
+  500: [ function(require, module, exports) {
     "use strict";
     String.prototype.startsWith || (String.prototype.startsWith = function(searchString, position) {
       position = position || 0;
@@ -117053,7 +117187,7 @@
       return this.replace(/^\s+/, "");
     });
   }, {} ],
-  500: [ function(require, module, exports) {
+  501: [ function(require, module, exports) {
     "use strict";
     var extendStatics = Object.setPrototypeOf || {
       __proto__: []
@@ -117380,7 +117514,7 @@
       return value;
     };
   }, {} ],
-  501: [ function(require, module, exports) {
+  502: [ function(require, module, exports) {
     "use strict";
     var _global = "undefined" === typeof window ? global : window;
     function defineMacro(name, defaultValue) {
@@ -117424,5 +117558,5 @@
     var engineVersion = "2.4.14";
     _global["CocosEngine"] = cc.ENGINE_VERSION = engineVersion;
   }, {} ]
-}, {}, [ 493 ]);
+}, {}, [ 494 ]);
 //# sourceMappingURL=cocos2d-js-for-preview.js.map
