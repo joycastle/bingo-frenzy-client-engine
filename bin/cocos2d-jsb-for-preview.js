@@ -17977,6 +17977,7 @@
       _rendererInitialized: false,
       _renderContext: null,
       _intervalId: null,
+      _mainLoopId: 0,
       _lastTime: null,
       _frameTime: null,
       frame: null,
@@ -18148,10 +18149,10 @@
       _runMainLoop: function _runMainLoop() {
         false;
         if (!this._prepared) return;
-        var self = this, _callback, config = self.config, director = cc.director, skip = true, frameRate = config.frameRate;
+        var self = this, _callback, config = self.config, director = cc.director, mainLoopId = ++self._mainLoopId, skip = true, frameRate = config.frameRate;
         debug.setDisplayStats(config.showFPS);
         _callback = function callback(now) {
-          if (!self._paused) {
+          if (!self._paused && mainLoopId === self._mainLoopId) {
             self._intervalId = window.requestAnimFrame(_callback);
             false;
             director.mainLoop(now);

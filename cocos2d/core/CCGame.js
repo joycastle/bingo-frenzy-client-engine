@@ -133,6 +133,7 @@ var game = {
     _renderContext: null,
 
     _intervalId: null,//interval target of main
+    _mainLoopId: 0,
 
     _lastTime: null,
     _frameTime: null,
@@ -630,12 +631,14 @@ var game = {
 
         var self = this, callback, config = self.config,
             director = cc.director,
+            mainLoopId = ++self._mainLoopId,
             skip = true, frameRate = config.frameRate;
 
         debug.setDisplayStats(config.showFPS);
 
         callback = function (now) {
-            if (!self._paused) {
+            // 切帧率或恢复后，已进入 rAF 队列且无法取消的旧循环不能继续执行或调度。
+            if (!self._paused && mainLoopId === self._mainLoopId) {
                 self._intervalId = window.requestAnimFrame(callback);
                 if (!CC_JSB && !CC_RUNTIME && frameRate === 30) {
                     if (skip = !skip) {

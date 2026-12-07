@@ -8,7 +8,7 @@
     "test": "gulp test-in-ci",
     "build-chunks": "node ./cocos2d/renderer/build/build-chunks",
     "build-mapping": "node ./cocos2d/renderer/build/build-mapping",
-    "test-engine-build": "node --test test/engine-build-source-maps.test.cjs test/texture-bytes.test.mjs"
+    "test-engine-build": "node --test test/engine-build-source-maps.test.cjs test/texture-bytes.test.mjs test/game-main-loop.test.mjs"
   },
   "devDependencies": {
     "@babel/core": "^7.4.4",
