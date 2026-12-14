@@ -44,7 +44,6 @@ function generateStats () {
         frame: { desc: 'Frame time (ms)', min: 0, max: 50, average: 500 },
         logic: { desc: 'Game Logic (ms)', min: 0, max: 50, average: 500, color: '#080' },
         render: { desc: 'Renderer (ms)', min: 0, max: 50, average: 500, color: '#f90' },
-        mode: { desc: cc.game.renderType === cc.game.RENDER_TYPE_WEBGL ? 'WebGL' : 'Canvas', min: 1 }
     };
 
     let now = performance.now();
@@ -137,6 +136,16 @@ function afterDraw () {
         right += stat._counter.human() + '\n';
     }
 
+    const stats = cc.renderer.device._stats;
+    if (stats) {
+        const count = stats.textureCount;
+        const bytes = stats.texture;
+        if (typeof count === 'number' && typeof bytes === 'number') {
+            left += 'Texture Count\nTexture (MiB)\n';
+            right += count + '\n' + (bytes / (1024 * 1024)).toFixed(2) + '\n';
+        }
+    }
+
     if (_label) {
         _label.left.string = left;
         _label.right.string = right;
@@ -155,10 +164,10 @@ cc.profiler = module.exports = {
         return {
             version: 1,
             drawCalls: renderer ? renderer.drawCalls : 0,
-            textureBytes: stats ? stats.texture : 0,
-            textureCount: stats ? stats.textureCount : 0,
-            vertexBufferBytes: stats ? stats.vb : 0,
-            indexBufferBytes: stats ? stats.ib : 0,
+            textureBytes: (stats && stats.texture) || 0,
+            textureCount: (stats && stats.textureCount) || 0,
+            vertexBufferBytes: (stats && stats.vb) || 0,
+            indexBufferBytes: (stats && stats.ib) || 0,
         };
     },
 

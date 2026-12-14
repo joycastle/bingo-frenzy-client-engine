@@ -56835,10 +56835,6 @@
           max: 50,
           average: 500,
           color: "#f90"
-        },
-        mode: {
-          desc: cc.game.renderType === cc.game.RENDER_TYPE_WEBGL ? "WebGL" : "Canvas",
-          min: 1
         }
       };
       var now = performance.now();
@@ -56907,6 +56903,15 @@
         left += stat.desc + "\n";
         right += stat._counter.human() + "\n";
       }
+      var stats = cc.renderer.device._stats;
+      if (stats) {
+        var count = stats.textureCount;
+        var bytes = stats.texture;
+        if ("number" === typeof count && "number" === typeof bytes) {
+          left += "Texture Count\nTexture (MiB)\n";
+          right += count + "\n" + (bytes / 1048576).toFixed(2) + "\n";
+        }
+      }
       if (_label) {
         _label.left.string = left;
         _label.right.string = right;
@@ -56919,10 +56924,10 @@
         return {
           version: 1,
           drawCalls: renderer ? renderer.drawCalls : 0,
-          textureBytes: stats ? stats.texture : 0,
-          textureCount: stats ? stats.textureCount : 0,
-          vertexBufferBytes: stats ? stats.vb : 0,
-          indexBufferBytes: stats ? stats.ib : 0
+          textureBytes: stats && stats.texture || 0,
+          textureCount: stats && stats.textureCount || 0,
+          vertexBufferBytes: stats && stats.vb || 0,
+          indexBufferBytes: stats && stats.ib || 0
         };
       },
       isShowingStats: function isShowingStats() {
