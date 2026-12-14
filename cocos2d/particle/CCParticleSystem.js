@@ -924,12 +924,24 @@ var ParticleSystem = cc.Class({
         if (this.autoRemoveOnFinish) {
             this.autoRemoveOnFinish = false;    // already removed
         }
-        if (this._buffer) {
-            this._buffer.destroy();
-            this._buffer = null;
+        const simulator = this._simulator;
+        if (CC_JSB && CC_NATIVERENDERER && simulator.__particleSystem__ === this) {
+            // jsb-particle 绑定的原生模拟器持有节点和材质，onDisable 仅移除了定时器。
+            simulator.bindNodeProxy(null);
+            simulator.setEffect(null);
+            simulator.setFinishedCallback(null);
+            simulator.setStopCallback(null);
+            simulator.__particleSystem__ = null;
+        } else {
+            // 在归还 assembler 前释放粒子独占的 QuadBuffer，避免复用原有的 IA。
+            const assembler = this._assembler;
+            if (assembler && assembler._buffer) {
+                assembler._buffer.destroy();
+                assembler._buffer = null;
+                assembler._ia = null;
+            }
+            simulator._uvFilled = 0;
         }
-        // reset uv data so next time simulator will refill buffer uv info when exit edit mode from prefab.
-        this._simulator._uvFilled = 0;
         this._super();
     },
 

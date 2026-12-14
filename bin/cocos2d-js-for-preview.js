@@ -24500,14 +24500,13 @@
         var opts = {
           colors: [ this._texture ]
         };
-        this._depthStencilBuffer && this._depthStencilBuffer.destroy();
+        this._destroyFrameBuffer();
         var depthStencilBuffer;
         if (depthStencilFormat) {
           depthStencilBuffer = new _gfx["default"].RenderBuffer(renderer.device, depthStencilFormat, width, height);
           depthStencilFormat === _gfx["default"].RB_FMT_D24S8 ? opts.depthStencil = depthStencilBuffer : depthStencilFormat === _gfx["default"].RB_FMT_S8 ? opts.stencil = depthStencilBuffer : depthStencilFormat === _gfx["default"].RB_FMT_D16 && (opts.depth = depthStencilBuffer);
         }
         this._depthStencilBuffer = depthStencilBuffer;
-        this._framebuffer && this._framebuffer.destroy();
         this._framebuffer = new _gfx["default"].FrameBuffer(renderer.device, width, height, opts);
         this._packable = false;
         this.loaded = true;
@@ -24559,12 +24558,20 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER, oldFBO);
         return data;
       },
-      destroy: function destroy() {
-        this._super();
+      _destroyFrameBuffer: function _destroyFrameBuffer() {
         if (this._framebuffer) {
           this._framebuffer.destroy();
           this._framebuffer = null;
         }
+        if (this._depthStencilBuffer) {
+          true;
+          this._depthStencilBuffer.destroy();
+          this._depthStencilBuffer = null;
+        }
+      },
+      destroy: function destroy() {
+        this._super();
+        this._destroyFrameBuffer();
       }
     });
     cc.RenderTexture = module.exports = RenderTexture;
@@ -30724,8 +30731,8 @@
         this.node._renderFlag &= ~RenderFlow.FLAG_POST_RENDER;
       },
       onDestroy: function onDestroy() {
-        this._super();
         this._removeGraphics();
+        this._super();
         this._spriteFrame && this._spriteFrame.off("load", this.setVertsDirty, this);
       },
       _resizeNodeToTargetNode: false,
@@ -30803,6 +30810,8 @@
       },
       _removeGraphics: function _removeGraphics() {
         if (this._graphics) {
+          false;
+          this._graphics.clear(true);
           this._graphics.destroy();
           this._graphics._destroyImmediate();
           this._graphics = null;
@@ -63566,11 +63575,15 @@
       },
       onDestroy: function onDestroy() {
         this.autoRemoveOnFinish && (this.autoRemoveOnFinish = false);
-        if (this._buffer) {
-          this._buffer.destroy();
-          this._buffer = null;
+        var simulator = this._simulator;
+        false;
+        var assembler = this._assembler;
+        if (assembler && assembler._buffer) {
+          assembler._buffer.destroy();
+          assembler._buffer = null;
+          assembler._ia = null;
         }
-        this._simulator._uvFilled = 0;
+        simulator._uvFilled = 0;
         this._super();
       },
       lateUpdate: function lateUpdate(dt) {

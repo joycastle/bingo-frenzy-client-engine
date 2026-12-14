@@ -71,7 +71,7 @@ let RenderTexture = cc.Class({
             colors: [ this._texture ],
         };
 
-        if (this._depthStencilBuffer) this._depthStencilBuffer.destroy();
+        this._destroyFrameBuffer();
         let depthStencilBuffer;
         if (depthStencilFormat) {
             depthStencilBuffer = new gfx.RenderBuffer(renderer.device, depthStencilFormat, width, height);
@@ -86,7 +86,6 @@ let RenderTexture = cc.Class({
             }
         }
         this._depthStencilBuffer = depthStencilBuffer;
-        if (this._framebuffer) this._framebuffer.destroy();
         this._framebuffer = new gfx.FrameBuffer(renderer.device, width, height, opts);
 
         this._packable = false;
@@ -177,12 +176,23 @@ let RenderTexture = cc.Class({
         return data;
     },
 
-    destroy () {
-        this._super();
+    _destroyFrameBuffer () {
         if (this._framebuffer) {
             this._framebuffer.destroy();
             this._framebuffer = null;
         }
+        if (this._depthStencilBuffer) {
+            // 原生 FrameBuffer.destroy 已 release 附件，JSB RenderBuffer 只在 finalize 时释放其引用。
+            if (!(CC_JSB && CC_NATIVERENDERER)) {
+                this._depthStencilBuffer.destroy();
+            }
+            this._depthStencilBuffer = null;
+        }
+    },
+
+    destroy () {
+        this._super();
+        this._destroyFrameBuffer();
     }
 });
 

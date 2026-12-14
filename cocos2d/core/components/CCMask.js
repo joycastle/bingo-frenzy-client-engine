@@ -302,8 +302,8 @@ let Mask = cc.Class({
     },
 
     onDestroy () {
-        this._super();
         this._removeGraphics();
+        this._super();
 
         if (this._spriteFrame) {
             this._spriteFrame.off('load', this.setVertsDirty, this);
@@ -439,6 +439,14 @@ let Mask = cc.Class({
 
     _removeGraphics () {
         if (this._graphics) {
+            // 内部 Graphics 未通过 addComponent 激活，销毁时不会调用 Graphics.onDestroy。
+            if (CC_JSB && CC_NATIVERENDERER && this._clearGraphics) {
+                // JSB 适配器还会创建清模板用的 Graphics，归还 MaskAssembler 前解除两处 retain。
+                this._assembler.setRenderSubHandle(null);
+                this._assembler.setClearSubHandle(null);
+                this._clearGraphics.clear(true);
+            }
+            this._graphics.clear(true);
             this._graphics.destroy();
             this._graphics._destroyImmediate(); // FIX: cocos-creator/2d-tasks#2511. TODO: cocos-creator/2d-tasks#2516
             this._graphics = null;
